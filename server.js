@@ -6,7 +6,7 @@ const app=express(); app.set("trust proxy",1);
 const server=http.createServer(app),io=new Server(server),PORT=Number(process.env.PORT)||3000,ADMIN=process.env.ADMIN_USERNAME||"bdfka",S='"affitac_site"';
 if(!process.env.DATABASE_URL||!process.env.SESSION_SECRET||!process.env.ADMIN_PASSWORD){console.error("Set DATABASE_URL, SESSION_SECRET and ADMIN_PASSWORD");process.exit(1);}
 const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.NODE_ENV==="production"?{rejectUnauthorized:false}:undefined,max:5,connectionTimeoutMillis:10000});
-const t=n=>S+'. "'+n+'"'.replace(". ","."),q=(s,a=[])=>pool.query(s,a);
+const t=n=>S+'."'+n+'"',q=(s,a=[])=>pool.query(s,a);
 const defaults={ai_enabled:"1",registration_enabled:"1",ai_free_daily_limit:"10",ai_pro_daily_limit:"100"};
 async function setting(k){const r=await q('SELECT value FROM '+t("site_settings")+' WHERE key=$1',[k]);return r.rows[0]?.value??defaults[k];}
 async function getUser(id){const r=await q('SELECT id,username,plan,balance,banned,created_at FROM '+t("users")+' WHERE id=$1',[id]);const u=r.rows[0];return u?{...u,isAdmin:u.username===ADMIN}:null;}
