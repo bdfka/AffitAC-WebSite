@@ -48,3 +48,6 @@
 #settingsStatus{font-size:11px;color:#8fcfff}
 .settings-note{font-size:10px;color:var(--muted);margin:14px 0 0}
 @media(max-width:650px){.settings-toggles,.settings-limits{grid-template-columns:1fr}}
+
+.dashboard-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){nav #loginOpen,nav #registerOpen{display:none}}
