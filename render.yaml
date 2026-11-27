@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: affitac-site
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: bdfka
+      - key: ADMIN_PASSWORD
+        sync: false
